@@ -223,6 +223,6 @@
   },
   "A56": {
     "status": "partial",
-    "note": "Docker Compose with Caddy, Postgres and LiveKit (docs/deploy.md). Not installed on a public server yet."
+    "note": "Docker Compose with Caddy, Postgres and LiveKit (docs/deploy.md). CI builds and starts it on each change. Not installed on a public server yet."
   }
 }

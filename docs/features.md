@@ -286,7 +286,7 @@ Phase 1 says whether each feature works today. Later phases point to a task of [
 | Performance modes and automatic adjustment | [Gather](https://support.help.gather.town/articles/2155923390-performance-settings) | 3 | Task C3-33 |
 | All keyboard shortcuts | [Gather](https://support.help.gather.town/articles/6603964827-keyboard-shortcuts) | 1 | Done |
 | Report an issue from the menu | [Gather](https://support.help.gather.town/articles/1982412443-getting-started-guide) | 4 | Task C4-23 |
-| Self-hosting with Docker | [Another service](https://flat.social/blog/best-virtual-office-tools) | 1 | Partly done. Docker Compose with Caddy, Postgres and LiveKit (docs/deploy.md). Not installed on a public server yet. |
+| Self-hosting with Docker | [Another service](https://flat.social/blog/best-virtual-office-tools) | 1 | Partly done. Docker Compose with Caddy, Postgres and LiveKit (docs/deploy.md). CI builds and starts it on each change. Not installed on a public server yet. |
 | Footstep sounds and room effects | [Gather](https://support.help.gather.town/articles/2155923390-performance-settings) | 5 | Task C5-31 |
 
 ## Events

@@ -2,7 +2,7 @@
 
 One machine runs everything: the app, Postgres, LiveKit and Caddy.
 
-**Not tried on a public server yet.** Every piece was checked by itself: the compose file, the image, the configuration of LiveKit and Caddy, and the app in production mode. The first real installation may still find something to adjust.
+**Not tried on a public server yet.** CI builds the image and starts the app, Postgres and Caddy with these same files on each change. LiveKit was checked by itself, because it needs a public address. The first real installation may still find something to adjust.
 
 ## You need
 
