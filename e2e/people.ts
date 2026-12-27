@@ -1,3 +1,5 @@
+import { createServer, request } from "node:http";
+import { type AddressInfo, connect, type Socket } from "node:net";
 import { type Browser, type BrowserContext, test as base, expect, type Page } from "@playwright/test";
 
 /** What a browser is really receiving, read from its own connections and players. */
@@ -36,6 +38,9 @@ export class Someone {
   readonly problems: string[] = [];
   /** Answers of the server that a test provokes. The browser logs each one as an error. */
   refusals: number[] = [];
+  /** Cuts the connections with the office, as a network that fails does, and brings the network back after a while. */
+  cutNetwork: (ms: number) => Promise<void> = async () => {};
+  cut = false;
   constructor(
     readonly page: Page,
     readonly context: BrowserContext,
@@ -111,22 +116,25 @@ export class Someone {
 let count = 0;
 const unique = () => `${Date.now().toString(36)}${process.pid}${count++}`;
 
-export type Office = { slug: string; invite: string; owner: Someone; member: (name: string) => Promise<Someone> };
+export type Office = {
+  slug: string;
+  invite: string;
+  owner: Someone;
+  member: (name: string, proxied?: boolean) => Promise<Someone>;
+};
 
-export const test = base.extend<{ open: (name: string) => Promise<Someone>; office: Office }>({
+export const test = base.extend<{ open: (name: string, proxied?: boolean) => Promise<Someone>; office: Office }>({
   /** A browser of its own for each person. */
   open: async ({ browser }, use) => {
     const people: Someone[] = [];
-    await use(async (name) => {
-      const someone = await newPerson(browser, name);
+    await use(async (name, proxied) => {
+      const someone = await newPerson(browser, name, proxied);
       people.push(someone);
       return someone;
     });
     for (const p of people) {
-      expect(
-        p.problems.filter((text) => !p.refusals.some((r) => text.includes(`status of ${r}`))),
-        `errors in the browser of ${p.name}`,
-      ).toEqual([]);
+      const problems = p.problems.filter((text) => !p.cut && !p.refusals.some((r) => text.includes(`status of ${r}`)));
+      expect(problems, `errors in the browser of ${p.name}`).toEqual([]);
       await p.context.close();
     }
   },
@@ -147,8 +155,8 @@ export const test = base.extend<{ open: (name: string) => Promise<Someone>; offi
       slug,
       invite: token,
       owner,
-      member: async (name) => {
-        const someone = await open(name);
+      member: async (name, proxied) => {
+        const someone = await open(name, proxied);
         await account(someone);
         await post(someone, `/api/invites/${token}/accept`, {});
         await someone.enter(slug);
@@ -158,10 +166,70 @@ export const test = base.extend<{ open: (name: string) => Promise<Someone>; offi
   },
 });
 
-async function newPerson(browser: Browser, name: string) {
-  const context = await browser.newContext({ permissions: ["camera", "microphone", "clipboard-read", "clipboard-write"] });
+/** Stands between a browser and the office, so that a test can unplug it. */
+async function openProxy() {
+  const open = new Set<Socket>();
+  let down = false;
+  const server = createServer((req, res) => {
+    const { hostname, port, pathname, search } = new URL(req.url ?? "");
+    const upstream = request({ hostname, port, path: pathname + search, method: req.method, headers: req.headers }, (answer) => {
+      res.writeHead(answer.statusCode ?? 502, answer.headers);
+      answer.pipe(res);
+    });
+    upstream.on("error", () => res.destroy());
+    if (down) res.destroy();
+    else req.pipe(upstream);
+  });
+  server.on("connect", (req, client: Socket, head) => {
+    if (down) return client.destroy();
+    const [host, port] = (req.url ?? "").split(":");
+    const upstream = connect(Number(port), host, () => {
+      client.write("HTTP/1.1 200 OK\r\n\r\n");
+      upstream.write(head);
+      upstream.pipe(client).pipe(upstream);
+    });
+    for (const s of [client, upstream]) {
+      open.add(s);
+      s.on("error", () => {});
+      s.on("close", () => {
+        open.delete(s);
+        client.destroy();
+        upstream.destroy();
+      });
+    }
+  });
+  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+  return {
+    url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
+    cut: async (ms: number) => {
+      down = true;
+      for (const s of open) s.destroy();
+      await new Promise((done) => setTimeout(done, ms));
+      down = false;
+    },
+    close: () => server.close(),
+  };
+}
+
+async function newPerson(browser: Browser, name: string, proxied = false) {
+  const byte = () => 1 + Math.floor(Math.random() * 250);
+  const proxy = proxied ? await openProxy() : undefined;
+  const context = await browser.newContext({
+    // Browsers skip proxies for this same computer, unless told otherwise.
+    proxy: proxy && { server: proxy.url, bypass: "<-loopback>" },
+    permissions: ["camera", "microphone", "clipboard-read", "clipboard-write"],
+    extraHTTPHeaders: { "x-forwarded-for": `10.${byte()}.${byte()}.${byte()}` },
+  });
   await context.addInitScript(spy);
-  return new Someone(await context.newPage(), context, name);
+  const someone = new Someone(await context.newPage(), context, name);
+  if (proxy) {
+    context.on("close", proxy.close);
+    someone.cutNetwork = (ms) => {
+      someone.cut = true;
+      return proxy.cut(ms);
+    };
+  }
+  return someone;
 }
 
 export async function post(someone: Someone, path: string, data: object) {

@@ -52,6 +52,8 @@ export async function connect(entry: Entry, handlers: Handlers): Promise<void> {
   const client = new Client(location.origin);
   const joined: Room = await client.joinOrCreate("office", { workspaceId: entry.workspace.id, ticket: entry.ticket });
   room = joined;
+  // Somebody whose network fails right after entering also deserves to come back.
+  joined.reconnection.minUptime = 0;
   resetOffice({ entry, link: "on", meId: entry.me.id, settings: entry.workspace.settings });
 
   joined.onStateChange((state: any) => {

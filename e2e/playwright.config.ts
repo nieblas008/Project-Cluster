@@ -45,6 +45,8 @@ export default defineConfig({
       LIVEKIT_API_KEY: "devkey",
       LIVEKIT_API_SECRET: "secret",
       OPEN_SIGNUP: "true",
+      // Each person comes from an address of their own, so the limits per address do not mix them up.
+      TRUST_PROXY: "1",
     },
   },
 });
