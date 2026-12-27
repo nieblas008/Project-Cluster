@@ -1,4 +1,4 @@
-import { areaAt, can, EMOTE_ICONS, EMOTES, type Emote, type Role, TILE } from "@cluster/shared";
+import { type Avatar, areaAt, can, EMOTE_ICONS, EMOTES, type Emote, type Role, TILE } from "@cluster/shared";
 import { type FormEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { type Key, useT } from "../lib/i18n.ts";
 import { setPrefs, usePrefs } from "../lib/prefs.ts";
@@ -523,13 +523,16 @@ function NearbyInput() {
 
 function AvatarDialog({ me }: { me: Someone }) {
   const t = useT();
+  // The choice lives here, so that quick changes build on each other and not on what the server last said.
+  const [avatar, setAvatar] = useState<Avatar>(() => JSON.parse(me.avatar));
   return (
     <Dialog title={t("avatar.edit")} close={() => setUi({ avatar: false })} wide>
       <AvatarEditor
-        avatar={JSON.parse(me.avatar)}
-        change={(avatar) => {
-          send("avatar", avatar);
-          if (me.role === "guest") setPrefs({ guestAvatar: avatar });
+        avatar={avatar}
+        change={(next) => {
+          setAvatar(next);
+          send("avatar", next);
+          if (me.role === "guest") setPrefs({ guestAvatar: next });
         }}
       />
     </Dialog>

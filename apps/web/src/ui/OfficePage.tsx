@@ -8,7 +8,7 @@ import { connect, disconnect, send } from "../office/connection.ts";
 import { createHandlers } from "../office/events.ts";
 import { followOffice, setDevice, stopMedia, toggle, useMedia } from "../office/media.ts";
 import { getStage } from "../office/stage.ts";
-import { resetOffice, resetUi, useOffice } from "../office/store.ts";
+import { resetOffice, resetUi, toast, useOffice } from "../office/store.ts";
 import { AvatarEditor } from "./AvatarEditor.tsx";
 import { DeviceChoice, MediaProblem } from "./devices.tsx";
 import { Button, Dialog, ErrorNote, IconButton, Page, Person } from "./kit.tsx";
@@ -18,6 +18,16 @@ import { VideoTile } from "./video.tsx";
 
 /** Where a link wanted to take me. Read once, and removed from the address so that a reload does not repeat it. */
 const wantedPlace = () => new URLSearchParams(location.search).get("ir") ?? undefined;
+
+/** Asks for a new ticket and walks in. */
+async function enterOffice(slug: string, goTo?: string) {
+  const entry = await api.enter(slug, { pass: guestPass.get(slug), goTo });
+  const handlers = createHandlers(
+    () => getStage()?.walker,
+    (where) => setTimeout(() => getStage()?.goToPlace(where), 700),
+  );
+  await connect(entry, handlers);
+}
 
 export default function OfficePage({ slug }: { slug: string }) {
   const t = useT();
@@ -49,6 +59,7 @@ export default function OfficePage({ slug }: { slug: string }) {
     if (failed === "passExpired") guestPass.clear(slug);
   }, [failed, slug]);
 
+  if (left === "lost" && entry) return <Returning entry={entry} />;
   if (left) return <Left reason={left} entry={entry} />;
   if (failed === "unauthorized") return <Waiting />;
   if (failed === "notFound") return <NotFound />;
@@ -83,14 +94,8 @@ function Doorway({ entry }: { entry: Entry }) {
     setBusy(true);
     setError(null);
     try {
-      const goTo = wantedPlace();
-      // The ticket lasts a minute, and choosing an avatar can take longer.
-      const fresh = await api.enter(workspace.slug, { pass: guestPass.get(workspace.slug), goTo });
-      const handlers = createHandlers(
-        () => getStage()?.walker,
-        (where) => setTimeout(() => getStage()?.goToPlace(where), 700),
-      );
-      await connect(fresh, handlers);
+      // The ticket lasts a minute and choosing an avatar can take longer, so it is a new one.
+      await enterOffice(workspace.slug, wantedPlace());
       history.replaceState(null, "", location.pathname);
       if (avatar) {
         if (guest) setPrefs({ guestAvatar: avatar });
@@ -151,6 +156,43 @@ function Doorway({ entry }: { entry: Entry }) {
           <AvatarEditor avatar={look} change={setAvatar} />
         </Dialog>
       )}
+    </Page>
+  );
+}
+
+const RETURN_FOR = 90_000;
+
+/** When the server restarts, for example to update, everybody goes back in without doing anything. */
+function Returning({ entry }: { entry: Entry }) {
+  const t = useT();
+  const { slug } = entry.workspace;
+  const [gaveUp, setGaveUp] = useState(false);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const until = Date.now() + RETURN_FOR;
+    // People may come back in another place, so nobody hears or sees them until they turn things on again.
+    void stopMedia();
+    const attempt = async () => {
+      try {
+        await enterOffice(slug);
+        toast(t("returned"));
+      } catch (e) {
+        // A refusal will not change by insisting. Anything else may be the server on its way back.
+        const refused = e instanceof ApiError && e.status >= 400 && e.status < 500 && e.status !== 429;
+        if (refused || Date.now() > until) setGaveUp(true);
+        else timer = setTimeout(attempt, 2500 + Math.random() * 1500);
+      }
+    };
+    timer = setTimeout(attempt, 500 + Math.random() * 1000);
+    return () => clearTimeout(timer);
+  }, [slug, t]);
+  if (gaveUp) return <Left reason="lost" entry={entry} />;
+  return (
+    <Page narrow>
+      <div className="stack" role="status">
+        <h1>{t("returning.title", { office: entry.workspace.name })}</h1>
+        <p>{t("returning.text")}</p>
+      </div>
     </Page>
   );
 }

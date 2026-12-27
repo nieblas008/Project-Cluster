@@ -1,1 +1,228 @@
-{}
+{
+  "G01": {
+    "status": "done"
+  },
+  "G02": {
+    "status": "done"
+  },
+  "G03": {
+    "status": "done"
+  },
+  "G04": {
+    "status": "done"
+  },
+  "G05": {
+    "status": "done"
+  },
+  "G06": {
+    "status": "done"
+  },
+  "G07": {
+    "status": "done"
+  },
+  "G08": {
+    "status": "done"
+  },
+  "G10": {
+    "status": "done"
+  },
+  "G11": {
+    "status": "done"
+  },
+  "G12": {
+    "status": "done"
+  },
+  "G14": {
+    "status": "done",
+    "note": "There is one floor per office until phase 2."
+  },
+  "G16": {
+    "status": "done"
+  },
+  "G20": {
+    "status": "done"
+  },
+  "G21": {
+    "status": "done"
+  },
+  "G22": {
+    "status": "done"
+  },
+  "G23": {
+    "status": "done"
+  },
+  "G30": {
+    "status": "done"
+  },
+  "G31": {
+    "status": "done",
+    "note": "Volume drops with distance. There is no left and right."
+  },
+  "G32": {
+    "status": "done"
+  },
+  "G33": {
+    "status": "done"
+  },
+  "G34": {
+    "status": "done"
+  },
+  "G35": {
+    "status": "done"
+  },
+  "G36": {
+    "status": "done"
+  },
+  "G37": {
+    "status": "done"
+  },
+  "G38": {
+    "status": "done"
+  },
+  "G39": {
+    "status": "done"
+  },
+  "G40": {
+    "status": "done"
+  },
+  "G41": {
+    "status": "done"
+  },
+  "G42": {
+    "status": "done"
+  },
+  "G43": {
+    "status": "done"
+  },
+  "G44": {
+    "status": "done"
+  },
+  "G45": {
+    "status": "done"
+  },
+  "G46": {
+    "status": "done"
+  },
+  "G50": {
+    "status": "done"
+  },
+  "G51": {
+    "status": "done"
+  },
+  "G52": {
+    "status": "done",
+    "note": "Choosing the speaker needs a browser that lets a page do it. The others use the one of the system."
+  },
+  "G53": {
+    "status": "done",
+    "note": "The browser does the cleaning. A stronger filter comes with phase 3."
+  },
+  "G54": {
+    "status": "done"
+  },
+  "G57": {
+    "status": "done"
+  },
+  "G58": {
+    "status": "done"
+  },
+  "G59": {
+    "status": "done"
+  },
+  "G60": {
+    "status": "done"
+  },
+  "G61": {
+    "status": "done"
+  },
+  "G62": {
+    "status": "done"
+  },
+  "G63": {
+    "status": "done"
+  },
+  "G64": {
+    "status": "done"
+  },
+  "G65": {
+    "status": "done"
+  },
+  "G90": {
+    "status": "done"
+  },
+  "G91": {
+    "status": "done"
+  },
+  "G110": {
+    "status": "done",
+    "note": "Four styles, three desk layouts and three sizes."
+  },
+  "G121": {
+    "status": "done",
+    "note": "The template names each area. Renaming comes with the editor in phase 2."
+  },
+  "G130": {
+    "status": "done"
+  },
+  "G133": {
+    "status": "done"
+  },
+  "G140": {
+    "status": "done"
+  },
+  "G141": {
+    "status": "done"
+  },
+  "G142": {
+    "status": "done",
+    "note": "The server decides when it sounds and is tested. How it sounds needs a check by ear."
+  },
+  "G150": {
+    "status": "done"
+  },
+  "G151": {
+    "status": "done"
+  },
+  "G153": {
+    "status": "done"
+  },
+  "G154": {
+    "status": "done"
+  },
+  "G156": {
+    "status": "done"
+  },
+  "G157": {
+    "status": "done"
+  },
+  "G158": {
+    "status": "done"
+  },
+  "G159": {
+    "status": "done"
+  },
+  "G180": {
+    "status": "done"
+  },
+  "G187": {
+    "status": "done"
+  },
+  "G188": {
+    "status": "done",
+    "note": "Spanish and English."
+  },
+  "G190": {
+    "status": "done"
+  },
+  "G202": {
+    "status": "done"
+  },
+  "A23": {
+    "status": "done",
+    "note": "Only where the browser offers sound together with the screen, such as Chrome and Edge. Automated browsers do not, so it still needs a check by hand."
+  },
+  "A56": {
+    "status": "partial",
+    "note": "Docker Compose with Caddy, Postgres and LiveKit (docs/deploy.md). Not installed on a public server yet."
+  }
+}

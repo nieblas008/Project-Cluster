@@ -13,7 +13,7 @@ import {
   STEP_MS,
 } from "@cluster/shared";
 import { send } from "./connection.ts";
-import { myself, type Office, useOffice } from "./store.ts";
+import { myself, type Office, type Person, useOffice } from "./store.ts";
 
 const KEYS: Record<string, [number, number]> = {
   ArrowUp: [0, -1],
@@ -48,6 +48,8 @@ export class Walker {
   #kart = false;
   #next = 0;
   #ready = false;
+  /** When to check that nobody else stands where I stopped, or 0 for never. */
+  #settle = 0;
   #lastTarget = "";
   #options: { for: Office | null; value: GroupOptions } = { for: null, value: groupOptions(useOffice.getState()) };
 
@@ -138,7 +140,7 @@ export class Walker {
       const [dx, dy] = KEYS[held] as [number, number];
       to = { x: this.at.x + dx, y: this.at.y + dy };
     } else to = this.path[0];
-    if (!to) return;
+    if (!to) return this.#makeRoom(me, now);
     if (!isWalkable(this.collision, to.x, to.y)) {
       this.path = [];
       return;
@@ -149,13 +151,30 @@ export class Walker {
       this.#next = now + 400;
       return;
     }
-    if (!held) this.path.shift();
+    if (!held) {
+      this.path.shift();
+      this.#settle = now + 300 + Math.random() * 900;
+    }
     if (me.status === "away") send("status", { status: "active" });
     const kart = this.#kart;
     this.at = to;
     // Time counts from the last step, unless I was standing still.
     this.#next = Math.max(this.#next, now - 20) + (kart ? KART_STEP_MS : STEP_MS);
     send("step", { ...to, kart });
+  }
+
+  /**
+   * Two people who walked to the same spot end up on each other, so one steps aside. The wait is random: whoever
+   * looks second finds the spot free and stays.
+   */
+  #makeRoom(me: Person, now: number) {
+    if (!this.#settle || now < this.#settle) return;
+    this.#settle = 0;
+    const { x, y } = this.at;
+    const shared = Object.values(useOffice.getState().people).some(
+      (p) => p.id !== me.id && p.x === x && p.y === y && p.status !== "away",
+    );
+    if (shared) this.goNextTo(this.at);
   }
 
   #follow(id: string) {

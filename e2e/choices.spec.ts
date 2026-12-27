@@ -154,3 +154,15 @@ test("the office comes back by itself after the network drops", async ({ office 
   await beto.goTo("Ana Ruiz");
   await expect.poll(async () => (await beto.hears(500)).energy, { timeout: 20_000 }).toBeGreaterThan(0);
 });
+
+test("after a long cut, people go back in by themselves with everything off", async ({ office }) => {
+  test.setTimeout(90_000);
+  const { owner: ana } = office;
+  const beto = await office.member("Beto Luna", true);
+  await beto.mic();
+  // The office keeps the place of somebody for 20 seconds.
+  await beto.cutNetwork(23_000);
+  await expect(beto.toast("Ya estás de vuelta")).toBeVisible({ timeout: 30_000 });
+  await expect(beto.button("Prender micrófono")).toBeVisible();
+  await expect(ana.page.locator(".office-name")).toContainText("2 en la oficina");
+});

@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import { usePrefs } from "./prefs.ts";
 import { en } from "./texts.en.ts";
 import { es } from "./texts.es.ts";
@@ -16,7 +17,7 @@ export const t = (key: Key, vars?: Vars) => fill(TEXTS[usePrefs.getState().lang]
 /** For components: they draw again when the language changes. */
 export function useT() {
   const lang = usePrefs((s) => s.lang);
-  return (key: Key, vars?: Vars) => fill(TEXTS[lang][key], vars);
+  return useCallback((key: Key, vars?: Vars) => fill(TEXTS[lang][key], vars), [lang]);
 }
 
 const ERRORS = [

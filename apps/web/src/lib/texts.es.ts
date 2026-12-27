@@ -334,6 +334,9 @@ export const es = {
   "crash.title": "Algo se rompió en esta pantalla",
   "crash.text": "Vuelve a cargarla para seguir. Tu oficina y tu escritorio siguen ahí.",
   "crash.do": "Cargar de nuevo",
+  "returning.title": "Volviendo a {office}",
+  "returning.text": "Se perdió la conexión. Entras de nuevo en cuanto regrese, con el micrófono y la cámara apagados.",
+  returned: "Ya estás de vuelta. Tu micrófono y tu cámara están apagados.",
   "land.canvas": "Una oficina de demostración con personas que caminan y platican",
   "land.title": "Acércate y platica",
   "land.text":

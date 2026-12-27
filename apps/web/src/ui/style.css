@@ -397,7 +397,7 @@ kbd {
 }
 .dock [data-tip]:is(:hover, :focus-visible)::after,
 .corner [data-tip]:is(:hover, :focus-visible)::after {
-  content: attr(data-tip);
+  content: attr(data-tip) / "";
   position: absolute;
   bottom: calc(100% + 10px);
   left: 50%;

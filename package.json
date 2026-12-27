@@ -24,7 +24,8 @@
     "test:e2e": "playwright test -c e2e/playwright.config.ts",
     "db:generate": "npm run db:generate -w @cluster/server",
     "db:migrate": "npm run db:migrate -w @cluster/server",
-    "check:features": "node scripts/check-features.mjs"
+    "check:features": "node scripts/check-features.mjs && node scripts/features-doc.mjs --check && node scripts/plan-doc.mjs --check",
+    "docs:features": "node scripts/features-doc.mjs && node scripts/plan-doc.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
