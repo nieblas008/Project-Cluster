@@ -140,16 +140,18 @@ export function createApi({ db, auth, config, store, directory, media }: ApiDeps
     };
     if (!body.pass) {
       const { person, workspace, role, deskId, autoLock } = await membership(req);
-      return answer(workspace, person.id, role, { name: person.name, deskId, autoLock });
+      const avatar = (await store.person(workspace.id, person.id))?.avatar;
+      return answer(workspace, person.id, role, { name: person.name, avatar, deskId, autoLock });
     }
     const [row] = await db
       .select({ pass: guestPasses, workspace: workspaces })
       .from(guestPasses)
       .innerJoin(workspaces, eq(workspaces.id, guestPasses.workspaceId))
       .where(and(eq(guestPasses.tokenHash, sha256(body.pass)), eq(workspaces.slug, String(req.params.slug))));
-    if (!row || row.workspace.settings.guestAccess === "off" || !(await store.person(row.workspace.id, guestId(row.pass.id))))
-      throw new HttpError(403, "passExpired");
-    answer(row.workspace, guestId(row.pass.id), "guest", { name: row.pass.name, deskId: null, autoLock: false });
+    const guest = row && (await store.person(row.workspace.id, guestId(row.pass.id)));
+    if (!guest || row.workspace.settings.guestAccess === "off") throw new HttpError(403, "passExpired");
+    const { id, name, avatar } = guest;
+    answer(row.workspace, id, "guest", { name, avatar, deskId: null, autoLock: false });
   });
 
   // ── Members and settings ──────────────────────────────────────────────────

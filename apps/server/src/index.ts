@@ -7,7 +7,7 @@ const config = loadConfig();
 
 // One process runs the office, so it is safe to bring the database up to date before opening the door.
 const setup = openDb(config.DATABASE_URL);
-await migrateDb(setup.db);
+await migrateDb(setup.db, fileURLToPath(new URL("../drizzle", import.meta.url)));
 await setup.close();
 
 const running = await start(config, { webRoot: fileURLToPath(new URL("../../web/dist", import.meta.url)) });

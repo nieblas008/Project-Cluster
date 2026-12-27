@@ -13,7 +13,7 @@ export function openDb(url: string): { db: Db; close: () => Promise<void> } {
   return { db: drizzle(pool, { schema }), close: () => pool.end() };
 }
 
-/** The folder is next to the source and next to the bundle: both sit one or two levels below it. */
+/** The default folder is the one seen from this file. The bundle sits elsewhere, so it passes its own. */
 export const migrateDb = (db: Db, folder = fileURLToPath(new URL("../../drizzle", import.meta.url))) =>
   migrate(db, { migrationsFolder: folder });
 

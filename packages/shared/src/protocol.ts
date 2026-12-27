@@ -52,6 +52,8 @@ export const clientMessages = {
     text: z.string().trim().max(60).optional(),
   }),
   media: z.object({ mic: z.boolean(), cam: z.boolean(), screen: z.boolean() }),
+  /** The call dropped, so the browser needs a new token. */
+  mediaAgain: z.object({}),
   avatar: avatarSchema,
   hand: z.object({ up: z.boolean() }),
   emote: z.object({ emote: z.enum(EMOTES) }),

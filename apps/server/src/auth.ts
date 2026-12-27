@@ -5,6 +5,9 @@ import { and, eq, gt } from "drizzle-orm";
 import type { Config } from "./config.ts";
 import { type Db, tables } from "./db/index.ts";
 
+/** Header where our own server writes the address of the visitor. */
+export const CLIENT_IP = "x-cluster-client-ip";
+
 export function createAuth(db: Db, config: Config) {
   return betterAuth({
     baseURL: config.APP_URL,
@@ -15,6 +18,7 @@ export function createAuth(db: Db, config: Config) {
     emailAndPassword: { enabled: true, minPasswordLength: 10 },
     session: { expiresIn: 60 * 60 * 24 * 30, updateAge: 60 * 60 * 24 },
     rateLimit: { enabled: config.NODE_ENV === "production" },
+    advanced: { ipAddress: { ipAddressHeaders: [CLIENT_IP] } },
     telemetry: { enabled: false },
     hooks: {
       before: createAuthMiddleware(async (ctx) => {

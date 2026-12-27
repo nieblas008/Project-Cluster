@@ -2,12 +2,12 @@ import { existsSync } from "node:fs";
 import { createServer, type Server as HttpServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
-import { defineRoom, defineServer } from "@colyseus/core";
+import { defineRoom, defineServer, matchMaker } from "@colyseus/core";
 import { WebSocketTransport } from "@colyseus/ws-transport";
 import { toNodeHandler } from "better-auth/node";
 import express from "express";
 import helmet from "helmet";
-import { createAuth } from "./auth.ts";
+import { CLIENT_IP, createAuth } from "./auth.ts";
 import type { Config } from "./config.ts";
 import { type Db, openDb } from "./db/index.ts";
 import { createMedia, type Media } from "./media.ts";
@@ -27,6 +27,10 @@ export async function start(config: Config, options: StartOptions = {}): Promise
   const store = createStore(db);
   const auth = createAuth(db, config);
   OfficeRoom.deps = { store, media, directory, secret: config.AUTH_SECRET };
+
+  // Colyseus lets any site read its answers. Ours come from the same origin, so no other site needs to.
+  matchMaker.controller.DEFAULT_CORS_HEADERS = {} as typeof matchMaker.controller.DEFAULT_CORS_HEADERS;
+  matchMaker.controller.getCorsHeaders = () => ({});
 
   const app = express();
   app.set("trust proxy", config.TRUST_PROXY);
@@ -50,13 +54,21 @@ export async function start(config: Config, options: StartOptions = {}): Promise
       strictTransportSecurity: config.APP_URL.startsWith("https:"),
     }),
   );
-  app.all("/api/auth/*splat", toNodeHandler(auth));
+  // The address that Express trusts, so that limits on sign-in count for each visitor and cannot be forged.
+  app.all(
+    "/api/auth/*splat",
+    (req, _res, next) => {
+      req.headers[CLIENT_IP] = req.ip;
+      next();
+    },
+    toNodeHandler(auth),
+  );
   app.use("/api", createApi({ db, auth, config, store, directory, media }));
   const { webRoot } = options;
   if (webRoot && existsSync(webRoot)) {
     app.use("/assets", express.static(join(webRoot, "assets"), { immutable: true, maxAge: "1y", fallthrough: false }));
     app.use(express.static(webRoot, { maxAge: 0, index: false }));
-    app.get("/*splat", (req, res, next) => {
+    app.get("/{*splat}", (req, res, next) => {
       if (req.path.startsWith("/matchmake")) return next();
       res.sendFile(join(webRoot, "index.html"));
     });

@@ -4,7 +4,8 @@ import type { Config } from "./config.ts";
 /** The part of LiveKit the office needs. Tests replace it with a fake. */
 export interface Media {
   readonly url: string;
-  token(room: string, identity: string, name: string): Promise<string>;
+  /** `publish` is false for those who may only listen. */
+  token(room: string, identity: string, name: string, publish?: boolean): Promise<string>;
   /** Takes somebody out of a call they may no longer hear. */
   remove(room: string, identity: string): Promise<void>;
   muteMic(room: string, identity: string): Promise<void>;
@@ -23,9 +24,9 @@ export function createMedia(config: Config): Media | null {
   };
   return {
     url,
-    async token(room, identity, name) {
+    async token(room, identity, name, publish = true) {
       const token = new AccessToken(key, secret, { identity, name, ttl: "2m" });
-      token.addGrant({ room, roomJoin: true, canPublish: true, canSubscribe: true, canPublishData: false });
+      token.addGrant({ room, roomJoin: true, canPublish: publish, canSubscribe: true, canPublishData: false });
       return token.toJwt();
     },
     remove: (room, identity) => rooms.removeParticipant(room, identity).then(() => {}, ignoreMissing),

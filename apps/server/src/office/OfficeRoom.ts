@@ -269,6 +269,9 @@ export class OfficeRoom extends Room {
       p.cam = m.cam;
       p.screen = m.screen;
     });
+    on("mediaAgain", (p) => {
+      if (this.#cool(p, "mediaAgain", 3000)) return this.#sendMedia(p);
+    });
     on("avatar", (p, avatar) => this.#setAvatar(p, avatar));
     on("hand", (p, m) => {
       p.hand = m.up;
@@ -393,7 +396,24 @@ export class OfficeRoom extends Room {
   #startOf(person: Person): Point {
     const desk = person.deskId ? this.#areas.get(person.deskId) : undefined;
     const lock = desk && this.state.locks.has(`area:${desk.id}`);
-    return desk && !lock ? desk.seat : this.#map.spawn;
+    return desk && !lock ? desk.seat : this.#freeSpawn();
+  }
+
+  /** The free spot closest to the entrance, so that people who arrive together do not stand on each other. */
+  #freeSpawn(): Point {
+    const { spawn } = this.#map;
+    const taken = new Set([...this.state.players.values()].map((p) => `${p.x},${p.y}`));
+    const area = areaAt(this.#map, spawn.x, spawn.y);
+    const spots: Point[] = [];
+    for (let y = spawn.y - 6; y <= spawn.y + 6; y++) {
+      for (let x = spawn.x - 6; x <= spawn.x + 6; x++) {
+        const free = isWalkable(this.#collision, x, y) && !taken.has(`${x},${y}`);
+        if (free && areaAt(this.#map, x, y) === area) spots.push({ x, y });
+      }
+    }
+    // Side by side before one above the other, where names would cover faces.
+    const far = (p: Point) => Math.hypot(p.x - spawn.x, 1.6 * (p.y - spawn.y));
+    return spots.sort((a, b) => far(a) - far(b))[0] ?? spawn;
   }
 
   // ── Groups, locks and media ───────────────────────────────────────────────
@@ -553,7 +573,8 @@ export class OfficeRoom extends Room {
     const announcer = this.state.players.get(this.state.announcer);
     const player = this.state.players.get(id);
     if (!media || !announcer || !player) return;
-    const token = await media.token(room, id, player.name);
+    // Only the announcer may speak in this room. Everybody else just listens.
+    const token = await media.token(room, id, player.name, id === announcer.id);
     if (this.#announceRoom === room)
       this.#sendTo(id, "announce", { by: announcer.id, name: announcer.name, url: media.url, token });
   }
@@ -577,8 +598,7 @@ export class OfficeRoom extends Room {
       // Somebody may have locked the room while they were away.
       const group = groupOf(this.#map, { id: p.id, x: p.x, y: p.y }, this.#groupOptions());
       if (this.state.locks.has(group) && !this.#admitted.get(group)?.has(p.id)) {
-        p.x = this.#map.spawn.x;
-        p.y = this.#map.spawn.y;
+        Object.assign(p, this.#freeSpawn());
         this.#sendTo(p.id, "position", { x: p.x, y: p.y });
       }
     }
