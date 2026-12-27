@@ -42,6 +42,7 @@ test("a guest without an account knocks, comes in, and an administrator can end 
   await ana.button("Ver opciones de Gael Visita").click();
   await ana.button("Terminar su visita").click();
   await expect(gael.page.getByRole("heading", { name: "Tu visita terminó" })).toBeVisible();
+  gael.refusals = [403];
   await gael.page.goto(`/${slug}`);
   await expect(gael.page.getByRole("alert")).toContainText("Tu pase de invitado terminó");
 });
@@ -174,17 +175,24 @@ test("the team: roles, removing somebody and guest access", async ({ office }) =
   await beto.page.keyboard.press("Escape");
   await ana.button("Ajustes").click();
   await ana.page.getByRole("tab", { name: "Equipo" }).click();
+  ana.refusals = [409];
   await ana.page.getByLabel("Rol de Ana Ruiz").selectOption("member");
   await expect(ana.page.getByRole("alert")).toContainText("al menos un administrador");
   await ana.page.locator(".members li", { hasText: "Beto Luna" }).getByRole("button", { name: "Quitar" }).click();
   await ana.button("Sí, quitar").click();
   await expect(beto.page.getByRole("heading", { name: /Ya no tienes acceso/ })).toBeVisible();
+  beto.refusals = [404];
   await beto.page.goto(`/${slug}`);
   await expect(beto.page.getByRole("heading", { name: "Aquí no hay nada" })).toBeVisible();
 });
 
 test("everything also works in English and on a phone", async ({ browser, office }) => {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, locale: "en-US" });
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    locale: "en-US",
+  });
   const page = await context.newPage();
   await page.goto(`/i/${office.invite}`);
   await page.getByLabel("Your name").fill("Dana");

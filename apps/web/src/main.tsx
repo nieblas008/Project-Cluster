@@ -4,11 +4,14 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.tsx";
 import { applyPrefs } from "./lib/prefs.ts";
+import { Crash } from "./ui/Crash.tsx";
 import "./ui/style.css";
 
 applyPrefs();
 createRoot(document.getElementById("root") as HTMLElement).render(
   <StrictMode>
-    <App />
+    <Crash>
+      <App />
+    </Crash>
   </StrictMode>,
 );

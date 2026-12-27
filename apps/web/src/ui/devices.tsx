@@ -10,7 +10,7 @@ export function DeviceChoice({ speaker = false }: { speaker?: boolean }) {
   const { micId, camId, speakerId } = usePrefs();
   const { mic, cam } = useMedia();
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: opening a device is what reveals the names.
+  // Opening a device is what reveals the names.
   useEffect(() => {
     const load = () => void listDevices().then(setDevices);
     load();

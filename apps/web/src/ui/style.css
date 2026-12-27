@@ -529,6 +529,7 @@ kbd {
 }
 .mirror-tools {
   position: absolute;
+  right: 1rem;
   bottom: 1rem;
   display: flex;
   gap: 0.5rem;
@@ -649,6 +650,11 @@ kbd {
   background: var(--paper);
   text-align: left;
   clip-path: var(--steps);
+}
+.office-name :is(strong, span) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .office-name strong {
   font: 600 1.15rem / 1.2 var(--title);
@@ -794,6 +800,9 @@ kbd {
 .strip.meeting.has-stage .faces {
   grid-template-columns: 1fr;
   align-content: start;
+}
+.with-panel .strip:is(.meeting, .has-stage) {
+  right: 21.5rem;
 }
 .screen-stage {
   display: grid;
@@ -1209,7 +1218,7 @@ kbd {
 .palette {
   min-height: 21rem;
 }
-.palette li[role="option"] {
+.palette [role="option"] {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
@@ -1462,6 +1471,9 @@ kbd {
   }
   .with-panel .toasts {
     right: 0.75rem;
+  }
+  .with-panel .strip:is(.meeting, .has-stage) {
+    right: 0;
   }
   .avatar-editor {
     grid-template-columns: 1fr;

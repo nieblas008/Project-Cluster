@@ -237,8 +237,14 @@ export class Stage {
         const p = this.#at(e);
         const person = view.hit(p.x, p.y, this.scene());
         if (person) return void setUi({ card: { id: person.id, x: e.clientX, y: e.clientY } });
-        const desk = this.#deskAt(view.toTile(p.x, p.y));
-        if (desk) setUi({ desk: { id: desk.id, x: e.clientX, y: e.clientY } });
+        const tile = view.toTile(p.x, p.y);
+        const desk = this.#deskAt(tile);
+        if (desk) return setUi({ desk: { id: desk.id, x: e.clientX, y: e.clientY } });
+        // With a finger, one tap is enough to walk. With a mouse it takes a double click.
+        if ((e as PointerEvent).pointerType === "touch") {
+          this.center();
+          this.walker.goTo({ x: Math.floor(tile.x), y: Math.floor(tile.y) });
+        }
       },
       options,
     );
@@ -280,7 +286,10 @@ export class Stage {
     const group = `area:${id}`;
     const { locks, admitted } = useOffice.getState();
     if (locks[group] && myself()?.group !== group && !admitted.includes(group)) return askToEnter(group);
-    this.walker.goTo(area.seat);
+    const { people, meId } = useOffice.getState();
+    const taken = Object.values(people).some((p) => p.id !== meId && p.x === area.seat.x && p.y === area.seat.y);
+    if (taken) this.walker.goNextTo(area.seat);
+    else this.walker.goTo(area.seat);
   }
   goToDesk() {
     const { desks, meId } = useOffice.getState();
@@ -317,7 +326,7 @@ export function nearbyConversations(): Nearby[] {
   const { people } = useOffice.getState();
   const { hearing, quiet } = usePrefs.getState();
   const me = myself();
-  if (!me || me.group !== "open" || me.status !== "active" || quiet) return [];
+  if (me?.group !== "open" || me.status !== "active" || quiet) return [];
   const all = new Map<string, Person[]>();
   for (const p of Object.values(people)) {
     if (p.group !== "open" || p.conversation === me.conversation) continue;

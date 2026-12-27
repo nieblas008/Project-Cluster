@@ -1,11 +1,28 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
-  "files": { "includes": ["**", "!**/dist", "!**/drizzle", "!docs/features/*.json"] },
-  "formatter": { "indentStyle": "space", "lineWidth": 130 },
+  "files": {
+    "includes": ["**", "!**/dist", "!**/drizzle", "!docs/features/*.json", "!**/*.svg", "!test-results"]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "lineWidth": 130
+  },
   "linter": {
     "rules": {
-      "suspicious": { "noExplicitAny": "off", "noAssignInExpressions": "off" },
-      "style": { "noNonNullAssertion": "off" }
+      "suspicious": {
+        "noExplicitAny": "off",
+        "noAssignInExpressions": "off"
+      },
+      "style": {
+        "noNonNullAssertion": "off",
+        "noDescendingSpecificity": "off"
+      },
+      "complexity": {
+        "noImportantStyles": "off"
+      },
+      "a11y": {
+        "noAutofocus": "off"
+      }
     }
   }
 }

@@ -60,7 +60,10 @@ test("nothing leaves a meeting room, and a locked one opens only from inside", a
   await carla.mic();
   expect((await carla.hears(1500)).packets).toBe(0);
 
-  await carla.toast(/cerrada/).getByRole("button", { name: "Tocar la puerta" }).click();
+  await carla
+    .toast(/cerrada/)
+    .getByRole("button", { name: "Tocar la puerta" })
+    .click();
   await expect(beto.toast("Carla Sol toca la puerta")).toBeVisible();
   await ana.toast("Carla Sol toca la puerta").getByRole("button", { name: "Dejar entrar" }).click();
   await expect(carla.tile("Ana Ruiz")).toBeVisible();

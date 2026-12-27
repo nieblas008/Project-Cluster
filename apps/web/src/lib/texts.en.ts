@@ -332,6 +332,9 @@ export const en = {
   "avatar.extra.beanie": "Beanie",
   "avatar.extra.headphones": "Headphones",
   "avatar.extra.beard": "Beard",
+  "crash.title": "Something broke on this screen",
+  "crash.text": "Load it again to continue. Your office and your desk are still there.",
+  "crash.do": "Load again",
   "land.canvas": "A demo office with people who walk and talk",
   "land.title": "Walk up and talk",
   "land.text":

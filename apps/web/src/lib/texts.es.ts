@@ -331,6 +331,9 @@ export const es = {
   "avatar.extra.beanie": "Gorro",
   "avatar.extra.headphones": "Audífonos",
   "avatar.extra.beard": "Barba",
+  "crash.title": "Algo se rompió en esta pantalla",
+  "crash.text": "Vuelve a cargarla para seguir. Tu oficina y tu escritorio siguen ahí.",
+  "crash.do": "Cargar de nuevo",
   "land.canvas": "Una oficina de demostración con personas que caminan y platican",
   "land.title": "Acércate y platica",
   "land.text":

@@ -74,7 +74,7 @@ export type Loaded<T> = { state: "loading" } | { state: "error"; code: string } 
 export function useLoad<T>(load: () => Promise<T>, deps: unknown[]): [Loaded<T>, () => void] {
   const [result, setResult] = useState<Loaded<T>>({ state: "loading" });
   const [turn, setTurn] = useState(0);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: the caller decides when to load again.
+  // The caller decides when to load again.
   useEffect(() => {
     let current = true;
     load().then(

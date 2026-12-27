@@ -82,10 +82,11 @@ export function Palette() {
           }
         }}
       />
-      <ul id="palette-list" className="palette" role="listbox" aria-label={t("palette.title")}>
+      <div id="palette-list" className="palette" role="listbox" aria-label={t("palette.title")}>
         {found.map((item, i) => (
           // biome-ignore lint/a11y/useKeyWithClickEvents: the keyboard moves through the list from the text field.
-          <li
+          // biome-ignore lint/a11y/useFocusableInteractive: focus stays in the text field, which points here.
+          <div
             key={`${item.kind}-${item.id}`}
             id={`palette-${i}`}
             role="option"
@@ -95,10 +96,10 @@ export function Palette() {
           >
             <span>{item.text}</span>
             <small>{item.kind}</small>
-          </li>
+          </div>
         ))}
-        {!found.length && <li className="hint">{t("palette.none")}</li>}
-      </ul>
+        {!found.length && <p className="hint">{t("palette.none")}</p>}
+      </div>
     </Dialog>
   );
 }

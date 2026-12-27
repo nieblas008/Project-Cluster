@@ -175,8 +175,11 @@ export function ChatPanel() {
 function Lines({ lines, meId, empty }: { lines: ChatLine[]; meId: string; empty: string }) {
   const lang = usePrefs((s) => s.lang);
   const end = useRef<HTMLDivElement>(null);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a new line scrolls the list to the end.
-  useEffect(() => end.current?.scrollIntoView({ block: "end" }), [lines.length]);
+  // A new line scrolls the list to the end.
+  useEffect(() => {
+    // Braces on purpose: new browsers return a promise here, and React would take it for a clean-up function.
+    end.current?.scrollIntoView({ block: "end" });
+  }, [lines.length]);
   if (!lines.length) return <p className="hint">{empty}</p>;
   const time = new Intl.DateTimeFormat(lang, { hour: "numeric", minute: "2-digit" });
   return (

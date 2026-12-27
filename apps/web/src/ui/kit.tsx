@@ -76,6 +76,7 @@ export function Switch({
         {label}
         {hint && <small>{hint}</small>}
       </span>
+      {/* biome-ignore lint/a11y/useAriaPropsForRole: a checkbox already tells whether it is on. */}
       <input type="checkbox" role="switch" checked={on} disabled={disabled} onChange={(e) => change(e.target.checked)} />
     </label>
   );
@@ -163,6 +164,7 @@ export function Person({ avatar, scale = 1, head = false }: { avatar: string; sc
     ctx.drawImage(personSprite(avatar), 0, DIRECTIONS.indexOf("down") * PERSON_H, PERSON_W, h, 0, 0, PERSON_W, h);
   }, [avatar, h]);
   return (
+    // biome-ignore lint/a11y/noAriaHiddenOnFocusable: a canvas without tabindex takes no focus, and the name is always written next to it.
     <canvas
       ref={ref}
       className="person"

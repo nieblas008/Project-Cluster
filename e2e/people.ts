@@ -1,4 +1,4 @@
-import { type Browser, type BrowserContext, expect, type Page, test as base } from "@playwright/test";
+import { type Browser, type BrowserContext, test as base, expect, type Page } from "@playwright/test";
 
 /** What a browser is really receiving, read from its own connections and players. */
 type Received = { audioEnergy: number; audioPackets: number; videoFrames: number; loudest: number };
@@ -34,6 +34,8 @@ const OWN_GOODBYE = /User-Initiated Abort|closed unexpectedly/;
 
 export class Someone {
   readonly problems: string[] = [];
+  /** Answers of the server that a test provokes. The browser logs each one as an error. */
+  refusals: number[] = [];
   constructor(
     readonly page: Page,
     readonly context: BrowserContext,
@@ -121,7 +123,10 @@ export const test = base.extend<{ open: (name: string) => Promise<Someone>; offi
       return someone;
     });
     for (const p of people) {
-      expect(p.problems, `errors in the browser of ${p.name}`).toEqual([]);
+      expect(
+        p.problems.filter((text) => !p.refusals.some((r) => text.includes(`status of ${r}`))),
+        `errors in the browser of ${p.name}`,
+      ).toEqual([]);
       await p.context.close();
     }
   },
@@ -129,7 +134,13 @@ export const test = base.extend<{ open: (name: string) => Promise<Someone>; offi
   office: async ({ open }, use) => {
     const owner = await open("Ana Ruiz");
     await account(owner);
-    const { slug } = await post(owner, "/api/workspaces", { name: `Prueba ${unique()}`, layout: "hybrid", theme: "costa", size: "small", lang: "es" });
+    const { slug } = await post(owner, "/api/workspaces", {
+      name: `Prueba ${unique()}`,
+      layout: "hybrid",
+      theme: "costa",
+      size: "small",
+      lang: "es",
+    });
     const { token } = await post(owner, `/api/w/${slug}/invites`, { kind: "member" });
     await owner.enter(slug);
     await use({

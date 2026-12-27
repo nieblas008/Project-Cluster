@@ -8,7 +8,7 @@ import { IconButton, Person } from "./kit.tsx";
 
 export function VideoTile({ feed, mirrored }: { feed: Feed; mirrored?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: the key says when the video changes; `attach` is new every time.
+  // The key says when the video changes; `attach` is new every time.
   useEffect(() => (ref.current ? feed.attach(ref.current) : undefined), [feed.key]);
   return <video ref={ref} className={mirrored ? "mirrored" : ""} autoPlay playsInline muted />;
 }
@@ -30,7 +30,7 @@ export function PersonTile({ person, feed, me }: { person: Someone; feed?: Feed;
       <figcaption>
         {!person.mic && <Icon name="micOff" size={12} />}
         <span>{me ? t("you") : person.name}</span>
-        {person.hand && <b aria-label={t("hand.raised")}>✋</b>}
+        {person.hand && <b title={t("hand.raised")}>✋</b>}
         <Reaction id={person.id} />
       </figcaption>
     </figure>

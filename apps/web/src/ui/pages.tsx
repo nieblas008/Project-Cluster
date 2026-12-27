@@ -283,7 +283,6 @@ export const guestPass = {
 };
 
 export function InvitePage({ token }: { token: string }) {
-  const t = useT();
   const [info, reload] = useLoad(() => Promise.all([api.inviteInfo(token), api.session()]), [token]);
   return (
     <Page narrow>
