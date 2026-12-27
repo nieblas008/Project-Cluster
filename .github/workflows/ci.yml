@@ -1,0 +1,63 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run check:features
+      - run: docker compose -f infra/docker-compose.dev.yml up -d --wait db
+      - run: npm test
+        env:
+          TEST_DATABASE_URL: postgres://cluster:cluster@localhost:5432/postgres
+
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: docker compose -f infra/docker-compose.dev.yml up -d --wait
+      - run: npm run test:e2e
+      - if: failure()
+        run: docker compose -f infra/docker-compose.dev.yml logs --tail 100
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: test-results
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      # The whole installation, with names that only exist here. LiveKit has no public address to find, so it stays out.
+      - run: infra/new-env.sh office.localhost calls.localhost
+      - run: docker compose -f infra/docker-compose.yml --env-file .env up -d --build --wait app db caddy
+      - run: curl --fail --silent --show-error --insecure --retry 10 --retry-all-errors --retry-delay 2 https://office.localhost/api/health
+      - if: failure()
+        run: docker compose -f infra/docker-compose.yml --env-file .env logs --tail 100

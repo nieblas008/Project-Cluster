@@ -1,0 +1,32 @@
+# What the office needs on your own computer: a database and a media server with public test keys.
+#   docker compose -f infra/docker-compose.dev.yml up -d
+name: cluster-dev
+
+services:
+  db:
+    image: postgres:18-alpine
+    ports: ["127.0.0.1:5432:5432"]
+    environment:
+      POSTGRES_USER: cluster
+      POSTGRES_PASSWORD: cluster
+      POSTGRES_DB: cluster
+    volumes: ["./dev-db.sql:/docker-entrypoint-initdb.d/dev-db.sql:ro"]
+    healthcheck:
+      # Through the network, because during the first start Postgres only answers inside.
+      test: ["CMD-SHELL", "pg_isready -U cluster -h 127.0.0.1"]
+      interval: 2s
+      retries: 30
+
+  livekit:
+    image: livekit/livekit-server:v1.14.1
+    ports: ["7880:7880", "7881:7881", "7882:7882/udp"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    command: ["--dev", "--bind", "0.0.0.0", "--node-ip", "127.0.0.1"]
+    environment:
+      LIVEKIT_CONFIG: |
+        rtc:
+          tcp_port: 7881
+          udp_port: 7882
+        webhook:
+          api_key: devkey
+          urls: ["http://host.docker.internal:2567/api/livekit/webhook"]
