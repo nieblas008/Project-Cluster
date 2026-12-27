@@ -1,0 +1,11 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "files": { "includes": ["**", "!**/dist", "!**/drizzle", "!docs/features/*.json"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 130 },
+  "linter": {
+    "rules": {
+      "suspicious": { "noExplicitAny": "off", "noAssignInExpressions": "off" },
+      "style": { "noNonNullAssertion": "off" }
+    }
+  }
+}

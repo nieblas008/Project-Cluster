@@ -1,0 +1,50 @@
+C2-01|2|Guardar canales, mensajes directos e hilos en Postgres con permisos por conversación|Persist channels, DMs and threads in Postgres with per-conversation permissions|G92,G93,G94|L|Alta|Un canal privado y un DM no aparecen ni por API ni por búsqueda a quien no es miembro
+C2-02|2|Reacciones, menciones, Markdown, emoji y borradores en el chat|Reactions, mentions, Markdown, emoji and drafts in chat|G95,G97,G98,G99,G102|M|Alta|Una mención avisa a la persona y el Markdown no permite HTML
+C2-03|2|Archivos adjuntos con límite de tamaño y permisos|File attachments with size limit and permissions|G96|M|Media|El enlace de un archivo de canal privado responde 403 a quien no es miembro
+C2-04|2|Buscador de mensajes con filtros|Message search with filters|G100|M|Media|Buscar devuelve solo mensajes de conversaciones propias
+C2-05|2|Actividad, marcar todo como leído y preferencias de avisos|Activity feed, mark all read and notification preferences|G101,G181|M|Media|Cada tipo de aviso se puede apagar y se respeta
+C2-06|2|Apagar tipos de chat y burbujas de "escribiendo"|Disable chat types and typing bubbles|G103,A31|S|Baja|Con los DM apagados, el servidor los rechaza
+C2-10|2|Editor de planta: salas, áreas y escritorios|Floor plan editor: rooms, areas and desks|G112,G113,G114|XL|Alta|Solo un administrador edita a la vez y nadie ve cambios hasta publicar
+C2-11|2|Decorador de objetos con catálogo, color y rotación|Object decorator with catalog, color and rotation|G115,G116,G131|L|Alta|Un miembro coloca y borra un objeto y los demás lo ven sin recargar
+C2-12|2|Cambiar plantilla y subir objetos propios|Switch templates and upload custom objects|G111,G119|M|Media|Avisa que se pierden escritorios y decoración antes de aplicar
+C2-13|2|Varios pisos, portales y puertas con contraseña|Multiple floors, portals and password doors|G13,G15,G123,A39|L|Alta|Hasta 5 pisos, y Ir a cruza de piso
+C2-14|2|Reglas por área: silencio, cupo y acceso por rol|Area rules: silent, capacity and role access|A03,A04,A05|M|Media|El servidor impide entrar a un área llena o restringida
+C2-20|2|Administrador de escritorios y mudanza con decoraciones|Desk manager and moving desks with decorations|G132,G134|M|Media|Asignar por correo reserva el lugar hasta que la persona entra
+C2-21|2|Notas y regalos en escritorios, y objetos con tecla X|Desk notes and gifts, and objects with the X key|G17,G135|S|Baja|La nota se queda hasta que la persona la abre
+C2-22|2|Perfil, fecha de regreso, cuenta regresiva y video en el avatar|Profile, return date, back-at countdown and live avatar|G29,A07,A08,A12|M|Media|El estado con hora cambia solo a Disponible
+C2-30|2|Invitar por correo, sacar de la sala, expulsar y vetar|Invite by email, boot from room, kick and ban|G152,A06,A51|M|Alta|Una cuenta vetada no puede volver a entrar
+C2-31|2|Borrar la oficina con confirmación|Delete the workspace with confirmation|G203|S|Media|Borra los datos y corta las sesiones abiertas
+C2-32|2|Instalar como aplicación web|Install as a web app|G182|S|Media|Chrome ofrece instalar y abre en su propia ventana
+C3-01|3|Conectar Google Calendar, agenda del día y recordatorios|Connect Google Calendar, day agenda and reminders|G80,G83,G84,G85|L|Alta|El recordatorio aparece antes y a la hora, y Unirse camina a la sala
+C3-02|3|Agendar con sala según cupo y entrada directa de invitados del evento|Schedule with a room by capacity and direct entry for attendees|G82,G87,G88|L|Media|Dos reuniones no reciben la misma sala a la misma hora
+C3-10|3|Grabación con LiveKit Egress y descarga|Recording with LiveKit Egress and download|G67,G70|L|Alta|Todos ven que se graba y solo quien estuvo puede descargar
+C3-11|3|Transcripción con Whisper propio, subtítulos y notas de IA|Transcription with self-hosted Whisper, captions and AI notes|G68,G69,A20|XL|Media|Una reunión de 10 minutos da transcripción, resumen y pendientes
+C3-20|3|Sesiones de coworking: Enfoque, Pomodoro, Libre y cámara encendida|Coworking sessions: Focused, Pomodoro, Freeform and cameras on|G72,G73,A29|M|Media|En Pomodoro los micrófonos se apagan y encienden solos
+C3-21|3|Fondos virtuales, orador activo y anotar la pantalla|Virtual backgrounds, active speaker and screen annotation|G55,G74,A22|L|Media|El desenfoque funciona en Chrome sin bajar de 24 cuadros por segundo
+C3-22|3|Cola de manos, susurro, grupos pequeños y chat que se conserva|Hand queue, whisper, breakouts and kept meeting chat|A02,A19,A25,A33|L|Media|El susurro no llega a nadie fuera del par
+C3-23|3|Prueba de carga hasta 100 personas en una llamada|Load test up to 100 people in a call|G71|M|Alta|Con el servidor elegido, uso de CPU y ancho de banda medidos y escritos
+C3-30|3|Pizarra con Excalidraw guardada por objeto|Excalidraw whiteboard saved per object|G145|L|Alta|Lo dibujado sigue ahí al volver al día siguiente
+C3-31|3|Objetos que abren páginas, juegos, YouTube, letreros y sonido por zona|Objects that open pages, games, YouTube, signs and zone sound|G144,G146,G147,A35,A36,A37|L|Media|Una página que prohíbe incrustarse ofrece abrirse en otra pestaña
+C3-32|3|Gong y música compartida en la sala|Gong and shared room music|G66,G143|S|Baja|La música es de licencia libre y suena sincronizada
+C3-33|3|Modo mini flotante y modos de rendimiento|Floating mini mode and performance modes|G183,G189|M|Alta|Se puede unir y silenciar desde la ventana flotante
+C4-01|4|API pública, webhooks firmados y servidor MCP|Public API, signed webhooks and MCP server|A47,G175|L|Media|Una firma inválida se rechaza
+C4-02|4|Objetos inteligentes con historial|Smart objects with activity feed|G173,G174|M|Media|Un curl firmado cambia el foco de color en menos de un segundo
+C4-03|4|GitHub: PR por persona, por equipo y dock|GitHub: PRs per person, per team and dock|G170,G171|L|Media|Los invitados no ven datos de GitHub
+C4-04|4|Spotify, Slack, Zapier, Figma, Miro y Google Docs|Spotify, Slack, Zapier, Figma, Miro and Google Docs|G172,G176,A54|L|Baja|Cada integración se conecta y se desconecta por persona
+C4-10|4|Estado automático, ocupado en llamadas externas y tarjeta con agenda|Smart status, auto-busy and profile card with agenda|G24,G25,G28|M|Media|Un evento llamado Comida cambia el estado a Ausente
+C4-11|4|Outlook, extensión de Chrome y página de citas|Outlook, Chrome extension and booking page|G81,G86,A26|XL|Baja|Un externo agenda sin cuenta y recibe el enlace a la sala
+C4-20|4|Métricas de equipo, por sala y por miembro, con privacidad|Team, room and member metrics with privacy|G200,A49,A50|L|Media|Con la opción apagada no se guarda actividad por persona
+C4-21|4|Inicio de sesión único y ascenso por dominio|Single sign-on and upgrade by domain|G155,G201|L|Media|Un dominio sin verificar no asciende a nadie
+C4-22|4|Retención de chat, visitantes, privacidad y cifrado del disco|Chat retention, visitors, privacy notice and disk encryption|G104,G204,A52,A53|M|Media|El respaldo restaurado abre y está cifrado
+C4-23|4|Bienvenida, reporte de problemas y etiqueta de oficina física|Onboarding, issue reports and physical office tag|G160,G191,A09|S|Baja|Un miembro nuevo ve sus pasos pendientes
+C5-01|5|Aplicación de escritorio con Tauri y app activa|Desktop app with Tauri and active app status|G26,G184,G185|XL|Baja|Mostrar la app activa está apagado hasta que la persona lo enciende
+C5-02|5|Aplicación móvil|Mobile app|G27,G186|XL|Baja|Se puede entrar a una reunión y chatear desde el teléfono
+C5-10|5|Teatro con escenario, telón, filas, micrófono abierto y encuestas|Theater with stage, curtain, rows, open mic and polls|A14,A15,A16,A17,A18,A30|XL|Baja|El público no puede hablar hasta recibir la palabra
+C5-11|5|Eventos: página, tablero, agenda y parejas al azar|Events: page, board, agenda and random pairs|G210,G211,G212,A42|L|Baja|Un evento público no da acceso a la oficina
+C5-20|5|Más objetos, temporada, mascotas y disfraces propios|More objects, seasonal art, pets and original costumes|G09,G117,G118,G122|XL|Baja|Cada recurso aparece en el registro de licencias
+C5-21|5|Mapas de Tiled, marca propia, fotos y estante|Tiled maps, white label, photos and shelf|G120,A11,A13,A34,A38|L|Baja|Un mapa de Tiled con capas estándar abre sin editarlo a mano
+C5-22|5|Juegos propios, física, reconocimientos, historias y modo foto|Own games, physics, recognition, stories and photo mode|G148,A10,A40,A41,A43|XL|Baja|Las historias se borran a las 24 horas
+C5-30|5|Asistente y agentes de IA en el mapa, y tareas|AI assistant and agents on the map, and tasks|A32,A44,A45,A46|XL|Baja|El asistente solo lee lo que esa persona puede leer
+C5-31|5|Audio direccional, retoque, traducción, mesa de medios y pasos|Directional audio, touch-up, translation, media board and footsteps|A01,A21,A24,G56,G192|L|Baja|Cada opción se puede apagar
+C5-32|5|Grabador de pantalla, sala física y puente con Teams y Meet|Screen recorder, physical room and Teams and Meet bridge|A27,A28,A55|XL|Baja|El puente avisa a todos que hay un externo conectado
+C5-33|5|Facturación por miembro y SCIM|Per-member billing and SCIM|G205,A48|L|Baja|Solo si decides venderlo: hoy no hace falta

@@ -1,0 +1,218 @@
+G01|space|Oficina virtual 2D persistente en el navegador|Persistent 2D virtual office in the browser|pricing|1
+G02|space|Caminar con flechas o WASD|Walk with arrow keys or WASD|shortcuts|1
+G03|space|Doble clic para caminar a un punto|Double-click to walk to a spot|guide|1
+G04|space|Go-kart: mantener Shift para ir más rápido|Go-kart: hold Shift to move faster|shortcuts|1
+G05|space|Arrastrar para mover la cámara y controles de zoom|Drag to pan and zoom controls|guide|1
+G06|space|Vista inmersiva, simplificada y automática según el zoom|Immersive, simplified and automatic view by zoom level|guide|1
+G07|space|Minimapa con quién te puede oír|Mini map showing who can hear you|guide|1
+G08|space|Avatar personalizable (cuerpo, pelo, ropa, accesorios)|Customizable avatar (body, hair, clothes, accessories)|pricing|1
+G09|space|Disfraces y ropa de temporada para el avatar|Seasonal costumes and clothing|whats-new|5
+G10|space|Regresar a tu escritorio con un atajo|Return to your desk with a shortcut|shortcuts|1
+G11|space|Mostrar tu ubicación en el mapa (tecla L)|Show your location on the map (L key)|shortcuts|1
+G12|space|Buscador de personas y áreas (Ctrl/Cmd+K y F)|Search people and areas (Ctrl/Cmd+K and F)|shortcuts|1
+G13|space|Varios pisos: crear, duplicar, borrar y elegir el principal|Multiple floors: create, duplicate, delete, set default|floors|2
+G14|space|Panel con todas las personas de la oficina, de cualquier piso|Office panel listing everyone on any floor|floors|1
+G15|space|Ir a una persona en otro piso o a una reunión en otro piso|Go to a person or meeting on another floor|floors|2
+G16|space|Seguir a otra persona o guiarla|Follow someone or lead them|v1|1
+G17|space|Interactuar con objetos cercanos (tecla X o clic)|Interact with nearby objects (X key or click)|v1|2
+G20|presence|Estados Disponible, Ocupado y Ausente con atajos|Available, Busy and Away statuses with shortcuts|status|1
+G21|presence|Estado personalizado con emoji y texto|Custom status with emoji and text|guide|1
+G22|presence|Ausente quita tu avatar del mapa|Away removes your avatar from the map|guide|1
+G23|presence|Ocupado silencia las conversaciones cercanas|Busy mutes nearby conversations|audio|1
+G24|presence|Estado automático según el calendario (comida, enfoque, cita)|Smart status from calendar events|status|4
+G25|presence|Ocupado automático en llamadas externas (Zoom, Meet)|Auto-busy for external meetings|status|4
+G26|presence|Mostrar la app que estás usando|Show the app you are using|status|5
+G27|presence|Icono de teléfono para quien está en el móvil|Phone icon for people on mobile|whats-new|5
+G28|presence|Tarjeta de perfil con próximas reuniones|Profile card with upcoming meetings|guide|4
+G29|presence|Perfil con datos y rol en el equipo|Profile with bio and team role|v1|2
+G30|conversations|Audio y video ilimitados por cercanía|Unlimited proximity audio and video|pricing|1
+G31|conversations|Audio espacial: el volumen baja con la distancia|Spatial audio: volume drops with distance|v1|1
+G32|conversations|Oír conversaciones cercanas y unirse con un clic|Hear nearby conversations and join in one click|features|1
+G33|conversations|Silenciar una conversación cercana|Mute a nearby conversation|guide|1
+G34|conversations|Escucha automática activable o aviso con sonido y botón Escuchar|Auto-listen toggle, or a chime with a Listen in option|desk|1
+G35|conversations|Configurar la distancia a la que oyes, o apagar lo cercano|Configure hearing distance or turn nearby audio off|whats-new|1
+G36|conversations|Bajar solo lo cercano cuando estás en otra pestaña|Dim nearby audio while in another tab|whats-new|1
+G37|conversations|Saludar (Wave) para llamar la atención|Wave to get someone's attention|guide|1
+G38|conversations|Pedir reunión inmediata (Meet) con aviso sonoro|Instant meeting request with a chime|guide|1
+G39|conversations|Ir hacia una persona (Go to)|Go to a person|guide|1
+G40|conversations|Invitar a alguien a unirse a donde estás|Invite someone to join you|meeting|1
+G41|conversations|Bloquear cualquier conversación (sala, escritorio, pasillo)|Lock any conversation (room, desk, hallway)|guide|1
+G42|conversations|Tocar la puerta de una conversación bloqueada y aprobar la entrada|Knock on a locked conversation and approve entry|whats-new|1
+G43|conversations|Bloqueo automático en escritorios, propio o para todos|Auto-lock desk conversations, personal or workspace-wide|desk|1
+G44|conversations|Área de equipo que funciona como sala de reunión|Team area that works like a meeting room|whats-new|1
+G45|conversations|Anuncios del administrador a todo el piso|Admin announcements to the whole floor|announce|1
+G46|conversations|Modo silencioso: solo oír a quien está a un paso|Quiet mode: only hear people one tile away|v1|1
+G50|av|Micrófono y cámara apagados al entrar|Mic and camera off by default|meeting|1
+G51|av|Botones y atajo único de micrófono y cámara|Mic and camera buttons with a joint shortcut|shortcuts|1
+G52|av|Elegir micrófono, cámara y bocina|Choose mic, camera and speaker|audio|1
+G53|av|Reducción de ruido, eco y ganancia automática|Noise reduction, echo cancellation and auto gain|audio|1
+G54|av|Silencio automático al cambiar de app|Mute automatically when switching apps|audio|1
+G55|av|Fondos virtuales y desenfoque|Virtual backgrounds and blur|meeting|3
+G56|av|Retoque de apariencia|Touch up my appearance|performance|5
+G57|av|Bajar el volumen de una persona solo para ti|Lower one person's volume just for you|whats-new|1
+G58|av|Silenciar a alguien para todos (miembros)|Mute someone for everyone (members)|audio|1
+G59|av|Ocultar tu propio video|Hide self view|guide|1
+G60|meetings|Salas de reunión con nombre y capacidad|Meeting rooms with name and capacity|studio|1
+G61|meetings|Vista de reunión y vista de oficina|Meeting view and office view|meeting|1
+G62|meetings|Varias pantallas compartidas a la vez, ampliar y zoom|Several simultaneous screen shares, enlarge and zoom|meeting|1
+G63|meetings|Lista de personas en la reunión y enlace directo a la sala|In-meeting people list and direct room link|meeting|1
+G64|meetings|Reacciones con emoji en la reunión|Emoji reactions in meetings|pricing|1
+G65|meetings|Levantar la mano|Raise hand|mobile|1
+G66|meetings|Música de fondo compartida en la sala (3 listas)|Shared background music in the room (3 playlists)|meeting|3
+G67|meetings|Grabar reuniones y descargar el video|Record meetings and download the video|recording|3
+G68|meetings|Transcripción completa|Full transcript|recording|3
+G69|meetings|Notas de IA: resumen y pendientes|AI notes: summary and action items|recording|3
+G70|meetings|Aviso cuando la grabación o las notas están listas|Notification when recording or notes are ready|recording|3
+G71|meetings|Llamadas de hasta 100 personas|Calls of up to 100 people|meetings-page|3
+G72|meetings|Sesiones de coworking: Enfoque, Pomodoro y Libre|Coworking sessions: Focused, Pomodoro, Freeform|coworking|3
+G73|meetings|Avisar a quién invitas al coworking y verlo en el panel|Choose who to notify and list sessions in the panel|coworking|3
+G74|meetings|Anotar sobre la pantalla compartida|Annotate a shared screen|v1v2|3
+G80|calendar|Conectar Google Calendar y ver el día|Connect Google Calendar and see the day|gcal|3
+G81|calendar|Conectar Outlook|Connect Outlook|roadmap|4
+G82|calendar|Agendar reuniones desde la oficina|Schedule meetings from the office|v1|3
+G83|calendar|Recordatorio antes y al inicio de la reunión|Reminder before and at meeting time|whats-new|3
+G84|calendar|Unirse con un clic y caminar solo a la sala|One-click join that walks you to the room|gcal|3
+G85|calendar|Vista previa del día y cuenta regresiva|Day preview and meeting countdown|whats-new|3
+G86|calendar|Extensión de Chrome que agrega la sala al evento|Chrome extension that adds the room to an event|gcal|4
+G87|calendar|Asignar sala según capacidad o reservar escritorio privado|Auto-pick a room by capacity or book a private desk|gcal|3
+G88|calendar|Quien está en el evento entra a la sala bloqueada sin pedir permiso|Event attendees enter a locked room automatically|meeting|3
+G90|chat|Chat cercano temporal con la tecla /|Temporary nearby chat with the / key|chat|1
+G91|chat|Chat de reunión que se borra al terminar|Meeting chat that clears when the meeting ends|chat|1
+G92|chat|Canales públicos y privados|Public and private channels|chat|2
+G93|chat|Mensajes directos y grupales|Direct and group messages|chat|2
+G94|chat|Hilos de respuestas|Thread replies|chat|2
+G95|chat|Reacciones con emoji a mensajes|Emoji reactions to messages|chat|2
+G96|chat|Archivos adjuntos|File attachments|chat|2
+G97|chat|Menciones @persona y #canal|@person and #channel mentions|chat|2
+G98|chat|Formato Markdown y código|Markdown and code formatting|chat|2
+G99|chat|Buscador de emoji con :|Emoji search with :|whats-new|2
+G100|chat|Búsqueda en todos los mensajes con filtros|Search all messages with filters|chat|2
+G101|chat|Actividad reciente y marcar todo como leído|Activity feed and mark all as read|whats-new|2
+G102|chat|Borradores|Drafts|mobile|2
+G103|chat|Apagar tipos de chat (administrador)|Disable chat types (admin)|whats-new|2
+G104|chat|Retención y exportación del chat|Chat retention and export|roadmap|4
+G110|build|Plantillas: distribución abierta, privada o híbrida, tema y tamaño|Templates: open, private or hybrid layout, theme and size|layout|1
+G111|build|Cambiar de plantilla cuando quieras|Switch templates at any time|layout|2
+G112|build|Editor de planta (Studio): salas, áreas y escritorios|Floor plan editor (Studio): rooms, areas and desks|studio|2
+G113|build|Copiar, pegar, deshacer y rehacer en el editor|Copy, paste, undo and redo in the editor|studio|2
+G114|build|Publicar los cambios cuando estén listos|Publish changes when ready|studio|2
+G115|build|Editar muros y pisos con varios colores|Edit walls and floors in many colors|whats-new|2
+G116|build|Decorador con catálogo de objetos, color y rotación|Decorator with object catalog, color and rotation|decorate|2
+G117|build|Más de 400 objetos|Over 400 objects|features|5
+G118|build|Objetos de temporada|Seasonal objects|whats-new|5
+G119|build|Subir objetos propios|Upload custom objects|roadmap|2
+G120|build|Subir mapas propios|Upload custom maps|v1v2|5
+G121|build|Nombres de áreas y de equipos|Labels for areas and teams|studio|1
+G122|build|Mascotas|Pets|roadmap|5
+G130|desks|Reclamar y soltar un escritorio|Claim and unclaim a desk|desk|1
+G131|desks|Decorar tu escritorio|Decorate your desk|desk|2
+G132|desks|Mover tu escritorio con sus decoraciones|Move your desk with its decorations|whats-new|2
+G133|desks|Escritorios abiertos y privados|Open and private desks|desk|1
+G134|desks|Administrador de escritorios: asignar y reservar por correo|Desk manager: assign and reserve by email|deskmgr|2
+G135|desks|Dejar una nota o regalo en el escritorio de alguien|Leave a note or gift on someone's desk|v1|2
+G140|fun|Emotes con teclas 1 a 8|Emotes with keys 1 to 8|shortcuts|1
+G141|fun|Confeti (F) y baile (Z)|Confetti (F) and dance (Z)|whats-new|1
+G142|fun|Aplauso audible cuando varios celebran|Audible applause when several people celebrate|whats-new|1
+G143|fun|Gong que avisa a los cercanos|Gong that alerts nearby people|interactive|3
+G144|fun|Juegos web dentro de la oficina|Web games inside the office|games|3
+G145|fun|Pizarra interactiva persistente|Persistent interactive whiteboard|whiteboards|3
+G146|fun|Incrustar cualquier página web en un objeto|Embed any web page in an object|interactive|3
+G147|fun|Abrir o quitar objetos interactivos desde la reunión|Open or remove interactive objects from a meeting|interactive|3
+G148|fun|Modo foto: captura del espacio|Photo mode: capture the space|v1|5
+G150|members|Roles administrador, miembro e invitado|Admin, member and guest roles|roles|1
+G151|members|Invitar por enlace|Invite by link|members|1
+G152|members|Invitar por correo|Invite by email|members|2
+G153|members|Quitar o desactivar miembros|Remove or deactivate members|members|1
+G154|members|Cambiar roles y promover invitados|Change roles and promote guests|roles|1
+G155|members|Ascenso automático por dominio de correo|Automatic upgrade by email domain|members|4
+G156|members|Entrada de invitados sin cuenta, con aprobación|Guest check-in without an account, with approval|guests|1
+G157|members|Pase de invitado de 12 horas|12-hour guest pass|guests|1
+G158|members|Control de invitados: todos, solo con reunión, ninguno|Guest access: all, meeting only, disabled|guests|1
+G159|members|Sacar a un invitado de la oficina|Remove a guest from the office|guests|1
+G160|members|Lista de pasos de bienvenida para nuevos miembros|Onboarding milestones for new members|insights|4
+G170|integrations|GitHub: icono y lista de PR por persona y equipo|GitHub: PR icon and list per person and team|github|4
+G171|integrations|GitHub Dock: objeto con los PR recientes|GitHub Dock: object with recent PRs|github|4
+G172|integrations|Spotify: lo que estás escuchando|Spotify: now playing|spotify|4
+G173|integrations|Objetos inteligentes por webhook (foco, bandeja, monitor)|Webhook smart objects (light, inbox, monitor)|smart|4
+G174|integrations|Historial de actividad de cada objeto inteligente|Activity feed per smart object|smart|4
+G175|integrations|Servidor MCP para herramientas de IA|MCP server for AI tools|roadmap|4
+G176|integrations|Slack|Slack|v1v2|4
+G180|platform|Notificaciones de escritorio desde el navegador|Desktop notifications from the browser|whats-new|1
+G181|platform|Preferencias por tipo de notificación|Preferences per notification type|guide|2
+G182|platform|Instalar como aplicación web (PWA)|Install as a web app (PWA)|webapp|2
+G183|platform|Modo mini en ventana flotante|Mini mode in a floating window|mini|3
+G184|platform|Aplicación de escritorio Mac y Windows|Mac and Windows desktop app|desktop|5
+G185|platform|Vista previa en la barra de menú|OS menu bar preview|pricing|5
+G186|platform|Aplicación móvil: reuniones, chat y agenda|Mobile app: meetings, chat and schedule|mobile|5
+G187|platform|Modo claro, oscuro o del sistema|Light, dark or system color mode|color|1
+G188|platform|Varios idiomas|Multiple languages|language|1
+G189|platform|Modos de rendimiento y ajuste automático|Performance modes and automatic adjustment|performance|3
+G190|platform|Todos los atajos de teclado|All keyboard shortcuts|shortcuts|1
+G191|platform|Reportar un problema desde el menú|Report an issue from the menu|guide|4
+G200|admin|Métricas de uso (Insights) de equipo y por miembro|Usage insights for the team and per member|insights|4
+G201|admin|Inicio de sesión único SAML y OIDC|SAML and OIDC single sign-on|sso|4
+G202|admin|Una cuenta en varias oficinas|One account in several workspaces|sso|1
+G203|admin|Borrar la oficina|Delete the workspace|delete|2
+G204|admin|Cifrado en tránsito y en reposo|Encryption in transit and at rest|security|4
+G205|admin|Suscripción y facturación por miembro|Per-member subscription and billing|pricing|5
+G210|events|Página de presentación de un evento|Event landing page|v1|5
+G211|events|Tablero con mensajes fijados y avisos en vivo|Information board with pinned and live announcements|v1|5
+G212|events|Agenda de sesiones del evento|Event session agenda|v1|5
+A01|conversations|Audio direccional: tu voz llega más lejos hacia donde miras|Directional audio: your voice carries further where you face|ovice|5
+A02|conversations|Susurro: limitar tu voz a quien está al lado|Whisper: limit your voice to people next to you|ovice|3
+A03|conversations|Zonas silenciosas en el mapa|Silent zones on the map|wa-areas|2
+A04|conversations|Límite de personas por área|Maximum people per area|wa-areas|2
+A05|conversations|Áreas restringidas por etiqueta o rol|Areas restricted by tag or role|wa-areas|2
+A06|conversations|Sacar a alguien que se quedó de más en tu sala|Boot someone who overstays in your room|roam-dropin|2
+A07|presence|Fecha de regreso en ausencias largas|Return date for multi-day absences|roam-map|2
+A08|presence|Cuenta regresiva de "vuelvo a las…"|"Back at" countdown|roam-map|2
+A09|presence|Etiqueta de oficina física para equipos híbridos|Physical office tag for hybrid teams|roam-map|4
+A10|presence|Historias en video de 24 horas|24-hour video stories|roam-map|5
+A11|presence|Estante personal con fotos, libros y premios|Personal shelf with pictures, books and awards|roam-dropin|5
+A12|presence|Avatar con tu video en vivo|Avatar showing your live video|ovice|2
+A13|presence|Fotos propias en la oficina y ropa con logotipo|Own photos in the office and branded clothing|sowork|5
+A14|meetings|Teatro: escenario, público y reacciones con sonido|Theater: stage, audience and audible reactions|roam-theater|5
+A15|meetings|Detrás del escenario y control de telón|Backstage and curtain control|roam-theater|5
+A16|meetings|Micrófono abierto y turnos de preguntas|Open mic and Q&A turns|roam-theater|5
+A17|meetings|Filas que conversan en privado durante la presentación|Rows that whisper privately during a talk|roam-theater|5
+A18|meetings|Música de entrada y salida para ponentes|Walk-on and exit music for speakers|roam-theater|5
+A19|meetings|Cola de manos levantadas y dar la palabra|Raised hand queue and giving the floor|workadventure|3
+A20|meetings|Subtítulos en vivo|Live closed captions|roam-dropin|3
+A21|meetings|Traducción de la transcripción|Transcript translation|ovice|5
+A22|meetings|Fijar al orador activo|Active speaker mode|roam-dropin|3
+A23|meetings|Compartir sonido junto con la pantalla|Share sound with the screen|roam-dropin|1
+A24|meetings|Mesa de medios con videos y sonidos precargados|Media board with preloaded videos and sounds|roam-dropin|5
+A25|meetings|Salas de grupos pequeños (breakouts)|Breakout rooms|cosmos|3
+A26|meetings|Página de citas para externos (tipo Calendly)|Booking page for external people (Calendly-like)|roam-pricing|4
+A27|meetings|Grabador de pantalla con enlace para compartir|Screen recorder with a share link|roam-pricing|5
+A28|meetings|Sala física conectada al mapa|Physical room connected to the map|roam-dropin|5
+A29|meetings|Salas de enfoque con cámara encendida y micrófono apagado|Focus rooms with cameras on and mics off|cosmos|3
+A30|meetings|Encuestas en la reunión|Polls in meetings|spatialchat|5
+A31|chat|Globos de chat y "escribiendo" sobre el mapa|Chat bubbles and typing indicators on the map|roam-map|2
+A32|chat|Convertir una hora escrita en el chat en una reunión|Turn a time typed in chat into a meeting|roam-map|5
+A33|chat|El chat de la reunión se conserva si quieres|Keep the meeting chat if you want|cosmos|3
+A34|build|Editor de mapas compatible con Tiled|Tiled-compatible map editor|flat|5
+A35|build|Televisión de YouTube en la oficina|YouTube TV in the office|kumospace|3
+A36|build|Sonido ambiental por zona|Ambient sound per zone|wa-areas|3
+A37|build|Letreros con enlaces y documentos por área|Signs with links and documents per area|kumospace|3
+A38|build|Marca propia: logotipo, colores y dirección propia|White label: logo, colors and custom address|kumospace|5
+A39|build|Portales y puertas entre mapas|Portals and doors between maps|wa-areas|2
+A40|fun|Juegos propios multijugador con marcador|Built-in multiplayer games with leaderboard|roam-map|5
+A41|fun|Física de objetos: futbol y pelotas|Object physics: football and balls|flat|5
+A42|fun|Rondas de networking con parejas al azar|Speed networking with random pairs|flat|5
+A43|fun|Reconocimientos entre compañeros|Peer recognition and rewards|roam-pricing|5
+A44|ai|Asistente de IA que conoce la oficina|Office-aware AI assistant|roam-pricing|5
+A45|ai|Agentes de IA con su lugar en el mapa|AI agents with their own place on the map|roam-map|5
+A46|admin|Tareas integradas|Built-in tasks|sowork|5
+A47|admin|API pública y webhooks firmados con OpenAPI|Public API and signed webhooks with OpenAPI|workadventure|4
+A48|admin|Aprovisionamiento SCIM|SCIM provisioning|sowork-pricing|5
+A49|admin|Métricas por sala con exportación CSV|Per-room metrics with CSV export|workadventure|4
+A50|admin|Métricas seudonimizadas y borrado automático|Pseudonymized metrics and automatic deletion|workadventure|4
+A51|admin|Expulsar y vetar por cuenta o IP|Kick and ban by account or IP|workadventure|2
+A52|admin|Registro de visitantes con consentimiento|Visitor log with consent|workadventure|4
+A53|admin|Aviso de privacidad por oficina|Per-workspace privacy policy|workadventure|4
+A54|integrations|Zapier, Figma, Miro y Google Docs dentro de la oficina|Zapier, Figma, Miro and Google Docs in the office|sowork|4
+A55|integrations|Puente con Microsoft Teams y Google Meet|Microsoft Teams and Google Meet bridge|ovice|5
+A56|platform|Instalación en servidor propio con Docker|Self-hosting with Docker|flat|1
+G123|build|Puerta con contraseña|Password door|v1|2
+G192|platform|Sonido de pasos y efectos de sala|Footstep sounds and room effects|performance|5
